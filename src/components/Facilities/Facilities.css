@@ -1,0 +1,243 @@
+.facilities {
+    background: var(--gray-50);
+}
+
+.facilities-tabs {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tab-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.tab-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    background: white;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--gray-700);
+    font-weight: 600;
+}
+
+.tab-button:hover {
+    background: var(--primary-50);
+    border-color: var(--primary-300);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.tab-button.active {
+    background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+    border-color: transparent;
+    color: white;
+    box-shadow: var(--shadow-xl);
+}
+
+.tab-button svg {
+    transition: all 0.3s ease;
+}
+
+.tab-button.active svg,
+.tab-button:hover svg {
+    transform: scale(1.2);
+}
+
+.tab-content {
+    background: white;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.facility-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.facility-image {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+}
+
+.facility-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoomIn 0.6s ease;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.facility-details {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.facility-details h3 {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.facility-features {
+    list-style: none;
+}
+
+.facility-features li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    color: var(--gray-700);
+    font-size: 1.125rem;
+    border-bottom: 1px solid var(--gray-100);
+    animation: slideInRight 0.5s ease backwards;
+}
+
+.facility-features li:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.facility-features li:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.facility-features li:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.facility-features li:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.facility-features li:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.facility-features li:last-child {
+    border-bottom: none;
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+    color: var(--primary-600);
+    border-radius: 50%;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+    .tab-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .facility-showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .facility-image {
+        height: 350px;
+    }
+
+    .facility-details {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .tab-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .tab-button {
+        padding: 1rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .tab-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .facility-details h3 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .facility-features li {
+        font-size: 1rem;
+        padding: 0.75rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .facility-image {
+        height: 250px;
+    }
+
+    .facility-details {
+        padding: 1.5rem;
+    }
+}

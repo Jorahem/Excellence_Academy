@@ -1,0 +1,138 @@
+.faculty {
+    background: white;
+}
+
+.faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.faculty-card {
+    background: var(--gray-50);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.faculty-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-2xl);
+    border-color: var(--primary-300);
+}
+
+.faculty-image {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+}
+
+.faculty-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.faculty-card:hover .faculty-image img {
+    transform: scale(1.1);
+}
+
+.faculty-info {
+    padding: 1.75rem;
+    text-align: center;
+}
+
+.faculty-info h3 {
+    font-size: 1.375rem;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+}
+
+.faculty-title {
+    color: var(--primary-600);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: 0.25rem;
+}
+
+.faculty-subject {
+    color: var(--gray-600);
+    font-size: 0.9375rem;
+    margin-bottom: 0.75rem;
+}
+
+.faculty-qualifications {
+    color: var(--gray-500);
+    font-size: 0.875rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+.faculty-bio {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+    opacity: 0;
+}
+
+.faculty-bio.show {
+    max-height: 300px;
+    opacity: 1;
+    margin-top: 1rem;
+}
+
+.faculty-bio p {
+    color: var(--gray-700);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.faculty-social {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.faculty-social a {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.faculty-social a:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+    .faculty-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .faculty-image {
+        height: 280px;
+    }
+
+    .faculty-info {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .faculty-grid {
+        grid-template-columns: 1fr;
+    }
+}
